@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سیستەمی بەڕێوەبردنی تەواو — ئەڤراز و قەرز ڕۆیاڵ و باروو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --royal-primary: #8B6508;
+  --royal-accent: #D4AF37;
+  --royal-soft: #FDF8E8;
+  --royal-border: #E8D59A;
+  --bg-page: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F3F4F6;
+  --text-main: #1F2937;
+  --text-muted: #4B5563;
+  --border-color: #E5E7EB;
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+  --info: #1D4ED8;
+  --info-bg: #DBEAFE;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --font-ku: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
+}
+
+body.theme-emerald {
+  --royal-primary: #065F46;
+  --royal-accent: #10B981;
+  --royal-soft: #ECFDF5;
+  --royal-border: #A7F3D0;
+}
+
+body.theme-sapphire {
+  --royal-primary: #1E3A8A;
+  --royal-accent: #3B82F6;
+  --royal-soft: #EFF6FF;
+  --royal-border: #BFDBFE;
+}
+
+body.theme-burgundy {
+  --royal-primary: #7F1D1D;
+  --royal-accent: #DC2626;
+  --royal-soft: #FEF2F2;
+  --royal-border: #FECACA;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ku);
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Top Header */
+.top-header {
+  background: linear-gradient(135deg, #111827 0%, #1F2937 55%, #2B2108 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--royal-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-titles h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  font-size: 11px;
+  background: var(--royal-accent);
+  color: #111827;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.brand-titles p {
+  font-size: 12.5px;
+  color: #E5E7EB;
+  opacity: 0.9;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rate-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-md);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.rate-pill input {
+  width: 88px;
+  background: #FFFFFF;
+  color: #111827;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 700;
+  font-family: var(--font-ku);
+  text-align: center;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--bg-card);
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  margin-bottom: 18px;
+}
+
+.nav-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ku);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.nav-tab.active {
+  background: var(--royal-primary);
+  color: #FFFFFF;
+  border-color: var(--royal-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Panels */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--royal-primary);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--royal-primary);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Cards & Forms */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--royal-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+input, select, textarea {
+  font-family: var(--font-ku);
+  font-size: 14px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--text-main);
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--royal-primary);
+  box-shadow: 0 0 0 3px var(--royal-soft);
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-ku);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--royal-primary);
+  color: #FFFFFF;
+  border-color: var(--royal-accent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-gold {
+  background: var(--royal-accent);
+  color: #111827;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.04);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-outline:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #FECACA;
+}
+
+.btn-danger:hover {
+  background: #FCA5A5;
+  color: #7F1D1D;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* Sheet Tabs Bar */
+.sheets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--royal-soft);
+  border: 1px solid var(--royal-border);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.sheet-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--royal-border);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sheet-pill.active {
+  background: var(--royal-primary);
+  color: #FFFFFF;
+  border-color: var(--royal-primary);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+thead th {
+  background: #1F2937;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 2px solid var(--royal-accent);
+}
+
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+  background: #FAFAFA;
+}
+
+tbody tr:hover {
+  background: var(--royal-soft);
+}
+
+/* Badges & Chips */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--royal-primary);
+  color: #FFFFFF;
+  border-color: var(--royal-accent);
+}
+
+/* Receipt Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  max-width: 520px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--royal-accent);
+}
+
+.receipt-card {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+  border: 2px solid var(--royal-accent);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin: 12px 0;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 1px dashed var(--royal-primary);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #F3F4F6;
+  font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #111827;
+  color: #FFFFFF;
+  border-right: 4px solid var(--royal-accent);
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: 13.5px;
+  z-index: 2000;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swatch-btn {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-family: var(--font-ku);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #FFFFFF;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #FFFFFF; }
+  .modal-backdrop { position: static; background: none; padding: 0; }
+  .modal-box { box-shadow: none; max-width: 100%; border: none; }
+}
+
+.btn-whatsapp {
+  background: #15803D;
+  color: #FFFFFF;
+  border-color: #22C55E;
+}
+.btn-whatsapp:hover {
+  filter: brightness(1.08);
+}
+.statement-box {
+  background: var(--royal-soft);
+  border: 1px solid var(--royal-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 14px;
+}
+.statement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.mini-stat {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.mini-stat small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.mini-stat strong {
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Top Header -->
+  <header class="top-header no-print">
+    <div class="brand-box">
+      <div class="brand-logo-wrap" id="headerLogoBox">
+        <!-- Default Royal SVG Logo -->
+        <svg id="defaultRoyalSvg" viewBox="0 0 80 80" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="#2B2108" stroke="#D4AF37" stroke-width="3"/>
+          <path d="M18 52 L24 26 L40 40 L56 26 L62 52 Z" fill="#D4AF37" stroke="#FFFBEB" stroke-width="1.5"/>
+          <circle cx="24" cy="23" r="3.5" fill="#FDE68A"/>
+          <circle cx="40" cy="18" r="4" fill="#FDE68A"/>
+          <circle cx="56" cy="23" r="3.5" fill="#FDE68A"/>
+          <rect x="20" y="55" width="40" height="6" rx="3" fill="#D4AF37"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>
+          <span id="displayBrandName">سیستەمی ئەڤراز و قەرز ڕۆیاڵ و باروو</span>
+          <span class="brand-badge">کامل · دبل دراو</span>
+        </h1>
+        <p id="displayBrandSubtitle">بەڕێوەبردنی قەرز، کڕین و فرۆشتن، کۆگا، دەرمانخانە، کۆکا و خەرجی کەسی — هەمووی لە یەک شوێن</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="rate-pill">
+        <span>نرخی ١٠٠$ (دینار):</span>
+        <input type="number" id="globalUsdRate" value="150000" min="1" step="100" oninput="updateGlobalRate(this.value)" />
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="exportAllDataJSON()">پاشەکەوتکردن (JSON)</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">هێنانەوەی داتا</button>
+      <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importAllDataJSON(event)" />
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-tabs no-print" id="mainNav">
+    <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">داشبۆردی گشتی</button>
+    <button class="nav-tab" data-tab="debts" onclick="switchTab('debts')">ئەڤراز و قەرز ڕۆیاڵ (قەرز و پەڕە)</button>
+    <button class="nav-tab" data-tab="baroo" onclick="switchTab('baroo')">باروو (کڕین، فرۆشتن و کۆگا)</button>
+    <button class="nav-tab" data-tab="branches" onclick="switchTab('branches')">دەرمانخانە و کۆکا</button>
+    <button class="nav-tab" data-tab="wallet" onclick="switchTab('wallet')">خەرجی و داهاتی کەسی</button>
+    <button class="nav-tab" data-tab="settings" onclick="switchTab('settings')">ڕێکخستن، لۆگۆ و ڕەنگ</button>
+  </nav>
+
+  <!-- 1. DASHBOARD -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div class="kpi-grid" id="dashboardKpis"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">پوختەی قەرزەکان بەپێی پەڕە (Sheets)</div>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('debts')">چوونە ناو قەرزەکان</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ناوی پەڕە</th>
+                <th>ژمارەی مامەڵە</th>
+                <th>کۆی قەرز (دینار)</th>
+                <th>کۆی قەرز (دۆلار)</th>
+              </tr>
+            </thead>
+            <tbody id="dashDebtsSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">پوختەی کۆگا، دەرمانخانە و کۆکا</div>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('baroo')">بەڕێوەبردنی باروو</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>بەش</th>
+                <th>ژمارەی کاڵا / بڕ</th>
+                <th>نرخی گشتی کۆگا</th>
+                <th>بارودۆخ</th>
+              </tr>
+            </thead>
+            <tbody id="dashStockSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">دوایین جموجۆڵەکانی سیستەم</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>بەروار</th>
+              <th>بەش</th>
+              <th>ناو / وردەکاری</th>
+              <th>بڕ</th>
+              <th>جۆر</th>
+            </tr>
+          </thead>
+          <tbody id="dashRecentActivityBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DEBTS (AVRAZ & QARZ ROYAL) -->
+  <section id="tab-debts" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">پەڕەکانی ئەڤراز و قەرز ڕۆیاڵ (Sheets)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="newSheetNameInput" placeholder="ناوی پەڕەی نوێ (بۆ نموونە: کڕیارانی هەولێر)" style="width:240px;" />
+          <button class="btn btn-primary btn-sm" onclick="addDebtSheet()">+ زیادکردنی پەڕە</button>
+          <button class="btn btn-outline btn-sm" onclick="renameActiveDebtSheet()">گۆڕینی ناوی پەڕە</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteActiveDebtSheet()">سڕینەوەی پەڕە</button>
+        </div>
+      </div>
+      <div class="sheets-bar" id="debtSheetsBar"></div>
+
+      <div class="kpi-grid" id="debtSheetKpis"></div>
+
+      <form id="debtForm" class="form-grid" onsubmit="saveDebtEntry(event)">
+        <div class="form-group">
+          <label>ناوی کەس / کڕیار (خۆکار پاشەکەوت دەبێت)</label>
+          <input type="text" id="debtPersonName" list="savedNamesDatalist" required placeholder="ناو بنووسە یان هەڵبژێرە" />
+          <datalist id="savedNamesDatalist"></datalist>
+        </div>
+        <div class="form-group">
+          <label>جۆری مامەڵە</label>
+          <select id="debtType">
+            <option value="قەرز لای ئەو (بۆ ئێمە)">قەرز لای ئەو (بۆ ئێمە)</option>
+            <option value="قەرز لای ئێمە (بۆ ئەو)">قەرز لای ئێمە (بۆ ئەو)</option>
+            <option value="وەرگرتنەوەی پارە (پێدانەوە)">وەرگرتنەوەی پارە (پێدانەوە)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>دراو</label>
+          <select id="debtCurrency" onchange="toggleDebtCurrencyFields()">
+            <option value="IQD">دیناری عێراقی (IQD)</option>
+            <option value="USD">دۆلاری ئەمریکی (USD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>بڕی پارە</label>
+          <input type="number" id="debtAmount" step="any" min="0.01" required placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label>نرخی سەرفی ١٠٠$ (بۆ ئەم قەرزە)</label>
+          <input type="number" id="debtRate" step="100" min="1" />
+        </div>
+        <div class="form-group">
+          <label>بەروار</label>
+          <input type="date" id="debtDate" required />
+        </div>
+        <div class="form-group">
+          <label>ژمارە مۆبایل (بۆ واتس ئەپ — ئارەزوومەندانە)</label>
+          <input type="tel" id="debtPhone" placeholder="07700000000" />
+        </div>
+        <div class="form-group">
+          <label>تێبینی / وەسڵ</label>
+          <input type="text" id="debtNote" placeholder="وردەکاری کاڵا یان تێبینی..." />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary" id="debtSubmitBtn">زیادکردنی قەرز</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">تۆماری مامەڵەکانی پەڕەی چالاک</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="debtSearchInput" placeholder="گەڕان بە ناو یان تێبینی..." oninput="renderDebtsSection()" style="width:220px;" />
+          <select id="debtFilterCurrency" onchange="renderDebtsSection()" style="width:140px;">
+            <option value="ALL">هەموو دراوێک</option>
+            <option value="IQD">تەنها دینار</option>
+            <option value="USD">تەنها دۆلار</option>
+          </select>
+          <button class="btn btn-gold btn-sm" onclick="exportDebtsCSV()">ناردن بۆ Excel (CSV)</button>
+        </div>
+      </div>
+
+      <div class="chips-row" id="debtQuickNamesChips"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ناو</th>
+              <th>جۆر</th>
+              <th>بڕی سەرەکی</th>
+              <th>نرخی ١٠٠$</th>
+              <th>هاوتای دینار</th>
+              <th>هاوتای دۆلار</th>
+              <th>بەروار</th>
+              <th>تێبینی</th>
+              <th>کردار و وەسڵ</th>
+            </tr>
+          </thead>
+          <tbody id="debtsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="statement-box" id="customerStatementBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--royal-primary);">کەشفی حیسابی کەسی دیاریکراو (بەپێی گەڕان یان هەڵبژاردنی ناو)</strong>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareFilteredStatementWhatsApp()">ناردنی کەشف حیساب بۆ واتس ئەپ</button>
+        </div>
+        <div class="statement-grid" id="customerStatementGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BAROO (PURCHASES, SALES, INVENTORY) -->
+  <section id="tab-baroo" class="tab-panel">
+    <div class="kpi-grid" id="barooKpis"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">تۆمارکردنی پسوولەی کڕین و فرۆشتن — کۆمپانیای باروو</div>
+      </div>
+      <form id="barooInvoiceForm" class="form-grid" onsubmit="saveBarooInvoice(event)">
+        <div class="form-group">
+          <label>جۆری پسوولە</label>
+          <select id="barooTxType">
+            <option value="فرۆشتن">فرۆشتن (دێتە دەرەوە لە کۆگا)</option>
+            <option value="کڕین">کڕین (دێتە ناو کۆگا)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ناوی کاڵا / بەرهەم</label>
+          <input type="text" id="barooItemName" list="barooItemsDatalist" required placeholder="ناوی کاڵا" />
+          <datalist id="barooItemsDatalist"></datalist>
+        </div>
+        <div class="form-group">
+          <label>یەکە (Unit)</label>
+          <select id="barooUnit">
+            <option value="کارتۆن">کارتۆن</option>
+            <option value="دانە">دانە</option>
+            <option value="کیس">کیس</option>
+            <option value="کیلۆ">کیلۆ</option>
+            <option value="پاکەت">پاکەت</option>
+            <option value="لیتر">لیتر</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>بڕ (Quantity)</label>
+          <input type="number" id="barooQty" step="any" min="0.01" required placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label>نرخی یەک دانە / یەکە</label>
+          <input type="number" id="barooUnitPrice" step="any" min="0" required placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label>دراو</label>
+          <select id="barooCurrency">
+            <option value="IQD">دینار (IQD)</option>
+            <option value="USD">دۆلار (USD)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>کڕیار / دابینکەر</label>
+          <input type="text" id="barooParty" placeholder="ناوی کڕیار یان دابینکەر" />
+        </div>
+        <div class="form-group">
+          <label>بەروار</label>
+          <input type="date" id="barooDate" required />
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label>تێبینی پسوولە</label>
+          <input type="text" id="barooNote" placeholder="تێبینی..." />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary">تۆمارکردنی پسوولە</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">خشتەی جرد و کۆگای بەردەوام (Inventory)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>کاڵا</th>
+                <th>یەکە</th>
+                <th>بڕی ماوە</th>
+                <th>نرخی تێکڕا</th>
+                <th>کۆی بەها</th>
+              </tr>
+            </thead>
+            <tbody id="barooInventoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">پسوولەکانی کڕین و فرۆشتن</div>
+          <button class="btn btn-gold btn-sm" onclick="exportBarooCSV()">ناردنی پسوولەکان (CSV)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>جۆر</th>
+                <th>کاڵا</th>
+                <th>بڕ</th>
+                <th>کۆی نرخ</th>
+                <th>کەس</th>
+                <th>بەروار</th>
+                <th>کردار</th>
+              </tr>
+            </thead>
+            <tbody id="barooInvoicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PHARMACY & COCA BRANCHES -->
+  <section id="tab-branches" class="tab-panel">
+    <div class="grid-2">
+      <!-- Pharmacy (دەرمانخانە) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">بەشی دەرمانخانە (دەرمان و پێداویستی)</div>
+          <span class="badge badge-info" id="pharmacyTotalBadge">٠ دینار</span>
+        </div>
+        <form class="form-grid" style="margin-bottom:14px;" onsubmit="saveBranchItem(event, 'pharmacy')">
+          <div class="form-group">
+            <label>ناوی دەرمان / کاڵا</label>
+            <input type="text" id="pharmName" required placeholder="ناوی دەرمان" />
+          </div>
+          <div class="form-group">
+            <label>بڕ</label>
+            <input type="number" id="pharmQty" step="any" min="0.01" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>نرخی یەکە (دینار)</label>
+            <input type="number" id="pharmPrice" step="any" min="0" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>بەسەرچوون / تێبینی</label>
+            <input type="text" id="pharmExpiry" placeholder="بەروار یان تێبینی" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">+ زیادکردن بۆ دەرمانخانە</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ناو</th>
+                <th>بڕ</th>
+                <th>نرخ</th>
+                <th>کۆی گشتی</th>
+                <th>تێبینی</th>
+                <th>سڕینەوە</th>
+              </tr>
+            </thead>
+            <tbody id="pharmacyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Coca Distribution (دابەشکردنی کۆکا) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">بەشی دابەشکردنی کۆکا (خواردنەوە و کارتۆن)</div>
+          <span class="badge badge-warning" id="cocaTotalBadge">٠ دینار</span>
+        </div>
+        <form class="form-grid" style="margin-bottom:14px;" onsubmit="saveBranchItem(event, 'coca')">
+          <div class="form-group">
+            <label>جۆری کۆکا / خواردنەوە</label>
+            <input type="text" id="cocaName" required placeholder="بۆ نموونە: کۆکا کۆلا ٣٣٠مل" />
+          </div>
+          <div class="form-group">
+            <label>ژمارەی کارتۆن / بڕ</label>
+            <input type="number" id="cocaQty" step="any" min="0.01" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>نرخی یەک کارتۆن (دینار)</label>
+            <input type="number" id="cocaPrice" step="any" min="0" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>هێڵ / ناوچە / تێبینی</label>
+            <input type="text" id="cocaNote" placeholder="تێبینی دابەشکردن" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">+ زیادکردن بۆ کۆکا</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>جۆر</th>
+                <th>بڕ</th>
+                <th>نرخ</th>
+                <th>کۆی گشتی</th>
+                <th>تێبینی</th>
+                <th>سڕینەوە</th>
+              </tr>
+            </thead>
+            <tbody id="cocaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PERSONAL WALLET (INCOME & EXPENSES) -->
+  <section id="tab-wallet" class="tab-panel">
+    <div class="kpi-grid" id="walletKpis"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">تۆمارکردنی داهات و خەرجی کەسی</div>
+      </div>
+      <form id="walletForm" class="form-grid" onsubmit="saveWalletTx(event)">
+        <div class="form-group">
+          <label>جۆر</label>
+          <select id="walletType" onchange="toggleWalletCategoryOptions()">
+            <option value="خەرجی">خەرجی</option>
+            <option value="داهات">داهات</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>پۆلێن (Category)</label>
+          <select id="walletCategory"></select>
+        </div>
+        <div class="form-group">
+          <label>بڕی پارە (دینار)</label>
+          <input type="number" id="walletAmount" step="any" min="0.01" required placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label>مانگ / بەروار</label>
+          <input type="date" id="walletDate" required />
+        </div>
+        <div class="form-group">
+          <label>تێبینی</label>
+          <input type="text" id="walletNote" placeholder="وردەکاری خەرجی یان داهات" />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary">تۆمارکردن</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">پۆلێنەکانی خەرجی و زیادکردنی پۆلێنی نوێ</div>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="text" id="newWalletCatInput" placeholder="ناوی پۆلێنی نوێ (بۆ نموونە: سوتەمەنی)" />
+          <button class="btn btn-gold btn-sm" onclick="addWalletCategory()">+ زیادکردن</button>
+        </div>
+        <div class="chips-row" id="walletCategoriesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">کۆی خەرجی بەپێی پۆلێن</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>پۆلێن</th>
+                <th>کۆی گشتی (دینار)</th>
+              </tr>
+            </thead>
+            <tbody id="walletCategoryTotalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">خشتەی تەواوی داهات و خەرجییەکان</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>بەروار</th>
+              <th>جۆر</th>
+              <th>پۆلێن</th>
+              <th>بڕ (دینار)</th>
+              <th>تێبینی</th>
+              <th>سڕینەوە</th>
+            </tr>
+          </thead>
+          <tbody id="walletTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SETTINGS, LOGO & COLORS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">ناسنامە، لۆگۆ و ڕەنگەکانی سیستەم</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>ناوی سیستەم / کۆمپانیا</label>
+            <input type="text" id="settingBrandName" oninput="updateBrandingPreview()" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>ژێرنووس / وەسف</label>
+            <input type="text" id="settingBrandSubtitle" oninput="updateBrandingPreview()" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>بارکردنی لۆگۆی تایبەت (PNG / JPG / SVG)</label>
+            <input type="file" id="customLogoFile" accept="image/*" onchange="handleCustomLogoUpload(event)" />
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px; align-self:flex-start;" onclick="resetDefaultLogo()">گەڕانەوە بۆ لۆگۆی شاهانەی بنەڕەتی</button>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>هەڵبژاردنی ڕەنگی سیستەم (Theme)</label>
+            <div class="color-swatches">
+              <button type="button" class="swatch-btn" onclick="applyTheme('royal')">👑 ڕۆیاڵ زێڕین</button>
+              <button type="button" class="swatch-btn" onclick="applyTheme('theme-emerald')">🌿 سەوزی زمرد</button>
+              <button type="button" class="swatch-btn" onclick="applyTheme('theme-sapphire')">💎 شینی یاقووت</button>
+              <button type="button" class="swatch-btn" onclick="applyTheme('theme-burgundy')">🍷 سووری مەلەکی</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">پاشەکەوت و بەڕێوەبردنی داتا</div>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">
+          هەموو داتاکانت بە شێوەی خۆکار لەسەر وێبگەڕەکەت (localStorage) هەڵدەگیرێن. هەروەها دەتوانیت فایلێکی JSON پاشەکەوت بکەیت بۆ ئەوەی لە مۆبایل یان کۆمپیوتەرێکی تر بیهێنیتەوە.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="exportAllDataJSON()">داگرتنی هەموو داتاکان (JSON)</button>
+          <button class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">هێنانەوەی داتا لە فایل</button>
+          <button class="btn btn-danger" onclick="resetDemoData()">گەڕانەوە بۆ داتای نموونەیی</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Receipt Modal for WhatsApp / Image / Print -->
+<div class="modal-backdrop no-print" id="receiptModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="color:var(--royal-primary); font-size:16px;">وەسڵی فەرمی بۆ واتس ئەپ و چاپکردن</strong>
+      <button class="btn btn-outline btn-sm" onclick="closeReceiptModal()">داخستن ✕</button>
+    </div>
+
+    <div class="receipt-card" id="receiptPrintableArea">
+      <div class="receipt-header">
+        <h3 id="rcpBrandName" style="color:var(--royal-primary); font-size:18px;"></h3>
+        <div id="rcpSheetName" style="font-size:12.5px; color:var(--text-muted);"></div>
+      </div>
+      <div id="rcpDetailsBody"></div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+      <button class="btn btn-whatsapp btn-sm" onclick="sendReceiptDirectWhatsApp()">ناردن بۆ واتس ئەپ</button>
+      <button class="btn btn-primary btn-sm" onclick="copyReceiptTextForWhatsApp()">کۆپی دەق</button>
+      <button class="btn btn-gold btn-sm" onclick="downloadReceiptAsImage()">داگرتنی وێنە (PNG)</button>
+      <button class="btn btn-outline btn-sm" onclick="window.print()">چاپکردن / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+const STORAGE_KEY = 'avraz_qarz_royal_baroo_complete_v1';
+
+const DEFAULT_DATA = {
+  settings: {
+    brandName: 'سیستەمی ئەڤراز و قەرز ڕۆیاڵ و باروو',
+    brandSubtitle: 'بەڕێوەبردنی قەرز، کڕین و فرۆشتن، کۆگا، دەرمانخانە، کۆکا و خەرجی کەسی — هەمووی لە یەک شوێن',
+    usdRate: 150000,
+    theme: 'royal',
+    customLogo: ''
+  },
+  savedNames: ['ئەحمەد کەریم', 'سەرکەوت محەمەد', 'هێمن عەلی', 'بارزان حسێن'],
+  activeDebtSheetId: 'sheet-main',
+  debtSheets: [
+    {
+      id: 'sheet-main',
+      name: 'قەرزە گشتییەکان',
+      entries: [
+        {
+          id: 'd-1',
+          person: 'ئەحمەد کەریم',
+          type: 'قەرز لای ئەو (بۆ ئێمە)',
+          currency: 'IQD',
+          amount: 1500000,
+          rate: 150000,
+          date: '2026-12-01',
+          note: 'پسوولەی باروو #١٠١'
+        },
+        {
+          id: 'd-2',
+          person: 'سەرکەوت محەمەد',
+          type: 'قەرز لای ئەو (بۆ ئێمە)',
+          currency: 'USD',
+          amount: 600,
+          rate: 150000,
+          date: '2026-12-04',
+          note: 'بڕی ٦٠٠ دۆلار قەرزی کۆکا'
+        }
+      ]
+    },
+    {
+      id: 'sheet-vip',
+      name: 'قەرز ڕۆیاڵ (VIP)',
+      entries: [
+        {
+          id: 'd-3',
+          person: 'هێمن عەلی',
+          type: 'قەرز لای ئێمە (بۆ ئەو)',
+          currency: 'USD',
+          amount: 1200,
+          rate: 150500,
+          date: '2026-12-05',
+          note: 'مامەڵەی تایبەت'
+        }
+      ]
+    }
+  ],
+  baroo: {
+    inventory: [
+      { name: 'کارتۆنی کۆکا', unit: 'کارتۆن', qty: 45, avgCost: 18000, currency: 'IQD' },
+      { name: 'زەیتی گوڵەبەڕۆژە', unit: 'کارتۆن', qty: 20, avgCost: 42, currency: 'USD' }
+    ],
+    invoices: [
+      {
+        id: 'b-1',
+        type: 'کڕین',
+        item: 'کارتۆنی کۆکا',
+        unit: 'کارتۆن',
+        qty: 50,
+        unitPrice: 18000,
+        currency: 'IQD',
+        party: 'کۆمپانیای دابەشکردن',
+        date: '2026-12-02',
+        note: 'کڕینی سەرەتایی'
+      },
+      {
+        id: 'b-2',
+        type: 'فرۆشتن',
+        item: 'کارتۆنی کۆکا',
+        unit: 'کارتۆن',
+        qty: 5,
+        unitPrice: 20000,
+        currency: 'IQD',
+        party: 'مارکێتی سۆران',
+        date: '2026-12-06',
+        note: 'فرۆشتنی نەقد'
+      }
+    ]
+  },
+  pharmacy: [
+    { id: 'p-1', name: 'پاراسیتۆڵ ٥٠٠ملگم', qty: 30, price: 2500, note: 'کۆگای دەرمانخانە' },
+    { id: 'p-2', name: 'سیرۆمی کۆکە', qty: 15, price: 4500, note: 'بەرواری ٢٠٢٧/٠٨' }
+  ],
+  coca: [
+    { id: 'c-1', name: 'کۆکا کۆلا ٣٣٠مل (٢٤ دانە)', qty: 65, price: 18000, note: 'هێڵی ناوەند' },
+    { id: 'c-2', name: 'فانتا پرتەقاڵ ١ لیتر', qty: 32, price: 16500, note: 'هێڵی دەوروبەر' }
+  ],
+  wallet: {
+    categories: ['خواردن', 'ماركيت', 'جكاره', 'هاتوچۆ', 'مووچە و داهات'],
+    transactions: [
+      { id: 'w-1', type: 'داهات', category: 'مووچە و داهات', amount: 2500000, date: '2026-12-01', note: 'داهاتی مانگانە' },
+      { id: 'w-2', type: 'خەرجی', category: 'خواردن', amount: 35000, date: '2026-12-05', note: 'خواردنی نیوەڕۆ' },
+      { id: 'w-3', type: 'خەرجی', category: 'ماركيت', amount: 85000, date: '2026-12-06', note: 'پێداویستی ماڵ' },
+      { id: 'w-4', type: 'خەرجی', category: 'جكاره', amount: 15000, date: '2026-12-07', note: 'پاکەت' }
+    ]
+  }
+};
+
+let appState = loadState();
+let editingDebtId = null;
+let currentReceiptPhone = item.phone || '';
+  currentReceiptText = '';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_DATA),
+      ...parsed,
+      settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+      baroo: { ...DEFAULT_DATA.baroo, ...(parsed.baroo || {}) },
+      wallet: { ...DEFAULT_DATA.wallet, ...(parsed.wallet || {}) }
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function formatNum(num) {
+  const n = Number(num || 0);
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+function formatMoney(amount, currency = 'IQD') {
+  if (currency === 'USD') return '$' + formatNum(amount);
+  return formatNum(amount) + ' د.ع';
+}
+
+function toIqd(amount, currency, rate) {
+  const r = Number(rate || appState.settings.usdRate || 150000);
+  const amt = Number(amount || 0);
+  if (currency === 'USD') return amt * (r / 100);
+  return amt;
+}
+
+function toUsd(amount, currency, rate) {
+  const r = Number(rate || appState.settings.usdRate || 150000);
+  const amt = Number(amount || 0);
+  if (currency === 'USD') return amt;
+  return r > 0 ? amt / (r / 100) : 0;
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+  });
+  renderAll();
+}
+
+function updateGlobalRate(val) {
+  const num = Number(val);
+  if (num > 0) {
+    appState.settings.usdRate = num;
+    if (!editingDebtId) {
+      document.getElementById('debtRate').value = num;
+    }
+    saveState();
+    renderAll();
+  }
+}
+
+function applyTheme(themeName) {
+  document.body.classList.remove('theme-emerald', 'theme-sapphire', 'theme-burgundy');
+  if (themeName && themeName !== 'royal') {
+    document.body.classList.add(themeName);
+  }
+  appState.settings.theme = themeName || 'royal';
+  saveState();
+  showToast('ڕەنگی سیستەم گۆڕدرا');
+}
+
+function updateBrandingPreview() {
+  const nameVal = document.getElementById('settingBrandName').value.trim() || DEFAULT_DATA.settings.brandName;
+  const subVal = document.getElementById('settingBrandSubtitle').value.trim() || DEFAULT_DATA.settings.brandSubtitle;
+  appState.settings.brandName = nameVal;
+  appState.settings.brandSubtitle = subVal;
+  document.getElementById('displayBrandName').textContent = nameVal;
+  document.getElementById('displayBrandSubtitle').textContent = subVal;
+  saveState();
+}
+
+function renderLogoBox() {
+  const box = document.getElementById('headerLogoBox');
+  if (appState.settings.customLogo) {
+    box.innerHTML = `<img src="${appState.settings.customLogo}" alt="Logo" />`;
+  } else {
+    box.innerHTML = `<svg id="defaultRoyalSvg" viewBox="0 0 80 80" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="36" fill="#2B2108" stroke="#D4AF37" stroke-width="3"/>
+      <path d="M18 52 L24 26 L40 40 L56 26 L62 52 Z" fill="#D4AF37" stroke="#FFFBEB" stroke-width="1.5"/>
+      <circle cx="24" cy="23" r="3.5" fill="#FDE68A"/>
+      <circle cx="40" cy="18" r="4" fill="#FDE68A"/>
+      <circle cx="56" cy="23" r="3.5" fill="#FDE68A"/>
+      <rect x="20" y="55" width="40" height="6" rx="3" fill="#D4AF37"/>
+    </svg>`;
+  }
+}
+
+function handleCustomLogoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    appState.settings.customLogo = e.target.result;
+    saveState();
+    renderLogoBox();
+    showToast('لۆگۆی نوێ بارکرا');
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetDefaultLogo() {
+  appState.settings.customLogo = '';
+  saveState();
+  renderLogoBox();
+  showToast('لۆگۆی بنەڕەتی گەڕێندرایەوە');
+}
+
+/* ---------- DEBTS SECTION ---------- */
+function getActiveDebtSheet() {
+  let sheet = appState.debtSheets.find(s => s.id === appState.activeDebtSheetId);
+  if (!sheet && appState.debtSheets.length > 0) {
+    sheet = appState.debtSheets[0];
+    appState.activeDebtSheetId = sheet.id;
+  }
+  return sheet;
+}
+
+function addDebtSheet() {
+  const input = document.getElementById('newSheetNameInput');
+  const name = input.value.trim();
+  if (!name) {
+    showToast('تکایە ناوی پەڕە بنووسە');
+    return;
+  }
+  const newSheet = {
+    id: 'sheet-' + Date.now(),
+    name,
+    entries: []
+  };
+  appState.debtSheets.push(newSheet);
+  appState.activeDebtSheetId = newSheet.id;
+  input.value = '';
+  saveState();
+  renderAll();
+  showToast(`پەڕەی "${name}" زیادکرا`);
+}
+
+function renameActiveDebtSheet() {
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+  const nextName = prompt('ناوی نوێی پەڕە بنووسە:', sheet.name);
+  if (nextName && nextName.trim()) {
+    sheet.name = nextName.trim();
+    saveState();
+    renderAll();
+    showToast('ناوی پەڕە نوێکرایەوە');
+  }
+}
+
+function deleteActiveDebtSheet() {
+  if (appState.debtSheets.length <= 1) {
+    showToast('ناکرێت تاکە پەڕەی ماوە بسڕدرێتەوە');
+    return;
+  }
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+  if (!confirm(`دڵنیایت لە سڕینەوەی پەڕەی "${sheet.name}" و هەموو مامەڵەکانی؟`)) return;
+  appState.debtSheets = appState.debtSheets.filter(s => s.id !== sheet.id);
+  appState.activeDebtSheetId = appState.debtSheets[0].id;
+  saveState();
+  renderAll();
+  showToast('پەڕەکە سڕدرایەوە');
+}
+
+function selectDebtSheet(id) {
+  appState.activeDebtSheetId = id;
+  editingDebtId = null;
+  document.getElementById('debtForm').reset();
+  document.getElementById('debtRate').value = appState.settings.usdRate;
+  document.getElementById('debtDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('debtSubmitBtn').textContent = 'زیادکردنی قەرز';
+  saveState();
+  renderDebtsSection();
+}
+
+function saveDebtEntry(e) {
+  e.preventDefault();
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+
+  const person = document.getElementById('debtPersonName').value.trim();
+  const type = document.getElementById('debtType').value;
+  const currency = document.getElementById('debtCurrency').value;
+  const amount = Number(document.getElementById('debtAmount').value);
+  const rate = Number(document.getElementById('debtRate').value) || appState.settings.usdRate;
+  const date = document.getElementById('debtDate').value;
+  const phone = document.getElementById('debtPhone').value.trim();
+  const note = document.getElementById('debtNote').value.trim();
+
+  if (!person || amount <= 0) return;
+
+  if (!appState.savedNames.includes(person)) {
+    appState.savedNames.unshift(person);
+  }
+
+  if (editingDebtId) {
+    const idx = sheet.entries.findIndex(item => item.id === editingDebtId);
+    if (idx !== -1) {
+      sheet.entries[idx] = { ...sheet.entries[idx], person, phone, type, currency, amount, rate, date, note };
+    }
+    editingDebtId = null;
+    document.getElementById('debtSubmitBtn').textContent = 'زیادکردنی قەرز';
+    showToast('مامەڵەی قەرز نوێکرایەوە');
+  } else {
+    sheet.entries.unshift({
+      id: 'd-' + Date.now(),
+      person,
+      phone,
+      currency,
+      amount,
+      rate,
+      date,
+      note
+    });
+    showToast('قەرز بە سەرکەوتوویی تۆمارکرا');
+  }
+
+  document.getElementById('debtForm').reset();
+  document.getElementById('debtRate').value = appState.settings.usdRate;
+  document.getElementById('debtDate').value = new Date().toISOString().slice(0, 10);
+  saveState();
+  renderAll();
+}
+
+function editDebtEntry(id) {
+  const sheet = getActiveDebtSheet();
+  const item = sheet.entries.find(x => x.id === id);
+  if (!item) return;
+  editingDebtId = id;
+  document.getElementById('debtPersonName').value = item.person;
+  document.getElementById('debtType').value = item.type;
+  document.getElementById('debtCurrency').value = item.currency;
+  document.getElementById('debtAmount').value = item.amount;
+  document.getElementById('debtRate').value = item.rate;
+  document.getElementById('debtDate').value = item.date;
+  document.getElementById('debtPhone').value = item.phone || '';
+  document.getElementById('debtNote').value = item.note || '';
+  document.getElementById('debtSubmitBtn').textContent = 'پاشەکەوتکردنی گۆڕانکاری';
+  switchTab('debts');
+}
+
+function deleteDebtEntry(id) {
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+  if (!confirm('ئەم مامەڵەی قەرزە بسڕدرێتەوە؟')) return;
+  sheet.entries = sheet.entries.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+  showToast('مامەڵە سڕدرایەوە');
+}
+
+function openReceiptModal(entryId) {
+  const sheet = getActiveDebtSheet();
+  const item = sheet.entries.find(x => x.id === entryId);
+  if (!item) return;
+
+  const iqdVal = toIqd(item.amount, item.currency, item.rate);
+  const usdVal = toUsd(item.amount, item.currency, item.rate);
+
+  document.getElementById('rcpBrandName').textContent = appState.settings.brandName;
+  document.getElementById('rcpSheetName').textContent = `پەڕە: ${sheet.name} | بەروار: ${item.date}`;
+
+  document.getElementById('rcpDetailsBody').innerHTML = `
+    <div class="receipt-row"><span>ناوی کەس / کڕیار:</span><strong>${item.person}</strong></div>
+    <div class="receipt-row"><span>جۆری مامەڵە:</span><strong>${item.type}</strong></div>
+    <div class="receipt-row"><span>بڕی سەرەکی:</span><strong>${formatMoney(item.amount, item.currency)}</strong></div>
+    <div class="receipt-row"><span>نرخی سەرفی ١٠٠$:</span><strong>${formatNum(item.rate)} د.ع</strong></div>
+    <div class="receipt-row"><span>هاوتای دینار:</span><strong>${formatNum(iqdVal)} د.ع</strong></div>
+    <div class="receipt-row"><span>هاوتای دۆلار:</span><strong>$${formatNum(usdVal)}</strong></div>
+    <div class="receipt-row"><span>تێبینی:</span><span>${item.note || '—'}</span></div>
+  `;
+
+  currentReceiptPhone = item.phone || '';
+  currentReceiptText =
+`👑 *${appState.settings.brandName}*
+📄 پەڕە: ${sheet.name}
+👤 ناو: ${item.person}
+📌 جۆر: ${item.type}
+💰 بڕی سەرەکی: ${formatMoney(item.amount, item.currency)}
+💱 نرخی ١٠٠$: ${formatNum(item.rate)} د.ع
+🇮🇶 هاوتای دینار: ${formatNum(iqdVal)} د.ع
+🇺🇸 هاوتای دۆلار: $${formatNum(usdVal)}
+📅 بەروار: ${item.date}
+📝 تێبینی: ${item.note || '—'}`;
+
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function closeReceiptModal() {
+  document.getElementById('receiptModal').classList.remove('open');
+}
+
+function copyReceiptTextForWhatsApp() {
+  if (!currentReceiptText) return;
+  navigator.clipboard?.writeText(currentReceiptText).then(() => {
+    showToast('دەقی وەسڵ کۆپی کرا بۆ واتس ئەپ');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = currentReceiptText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('دەقی وەسڵ کۆپی کرا');
+  });
+}
+
+function downloadReceiptAsImage() {
+  const brand = appState.settings.brandName;
+  const lines = currentReceiptText.split('
+').filter(Boolean);
+  const canvas = document.createElement('canvas');
+  canvas.width = 720;
+  canvas.height = 140 + lines.length * 42;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#FFFDF7';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+
+  ctx.fillStyle = '#8B6508';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('وەسڵی مامەڵە — ' + brand, canvas.width - 42, 64);
+
+  ctx.fillStyle = '#1F2937';
+  ctx.font = '20px sans-serif';
+  lines.forEach((line, i) => {
+    ctx.fillText(line.replace(/\*/g, ''), canvas.width - 42, 115 + i * 40);
+  });
+
+  const link = document.createElement('a');
+  link.download = `receipt-${Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('وێنەی وەسڵ داگیرا');
+}
+
+function renderDebtsSection() {
+  const bar = document.getElementById('debtSheetsBar');
+  const activeSheet = getActiveDebtSheet();
+
+  bar.innerHTML = appState.debtSheets.map(s => `
+    <button type="button" class="sheet-pill ${activeSheet && s.id === activeSheet.id ? 'active' : ''}" onclick="selectDebtSheet('${s.id}')">
+      <span>${s.name}</span>
+      <span class="badge badge-info">${s.entries.length}</span>
+    </button>
+  `).join('');
+
+  // Datalist & Quick Name Chips
+  document.getElementById('savedNamesDatalist').innerHTML = appState.savedNames
+    .map(n => `<option value="${n}"></option>`).join('');
+
+  const chipsWrap = document.getElementById('debtQuickNamesChips');
+  chipsWrap.innerHTML = '<span style="font-size:12px; color:var(--text-muted); align-self:center;">ناوە پاشەکەوتکراوەکان:</span>' +
+    appState.savedNames.slice(0, 12).map(name => `
+      <button type="button" class="chip" onclick="document.getElementById('debtPersonName').value='${name.replace(/'/g, "\'")}'; document.getElementById('debtSearchInput').value='${name.replace(/'/g, "\'")}'; renderDebtsSection();">${name}</button>
+    `).join('');
+
+  const entries = activeSheet ? activeSheet.entries : [];
+  let totalIqd = 0;
+  let totalUsd = 0;
+  entries.forEach(item => {
+    const sign = item.type.includes('پێدانەوە') ? -1 : 1;
+    totalIqd += sign * toIqd(item.amount, item.currency, item.rate);
+    totalUsd += sign * toUsd(item.amount, item.currency, item.rate);
+  });
+
+  document.getElementById('debtSheetKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی گشتی پەڕە بە دینار</div>
+      <div class="kpi-value">${formatNum(totalIqd)} د.ع</div>
+      <div class="kpi-sub">پەڕە: ${activeSheet ? activeSheet.name : ''}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی گشتی پەڕە بە دۆلار</div>
+      <div class="kpi-value">$${formatNum(totalUsd)}</div>
+      <div class="kpi-sub">نرخی سەرفی گشتی: ${formatNum(appState.settings.usdRate)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ژمارەی مامەڵەکان</div>
+      <div class="kpi-value">${entries.length}</div>
+      <div class="kpi-sub">تۆماری چالاک</div>
+    </div>
+  `;
+
+  const search = (document.getElementById('debtSearchInput').value || '').trim().toLowerCase();
+  const currFilter = document.getElementById('debtFilterCurrency').value;
+
+  const filtered = entries.filter(item => {
+    const matchCurr = currFilter === 'ALL' || item.currency === currFilter;
+    const matchText = !search ||
+      item.person.toLowerCase().includes(search) ||
+      (item.note || '').toLowerCase().includes(search) ||
+      item.type.toLowerCase().includes(search);
+    return matchCurr && matchText;
+  });
+
+  const tbody = document.getElementById('debtsTableBody');
+  let filtIqd = 0, filtUsd = 0;
+  filtered.forEach(item => {
+    const sign = item.type.includes('پێدانەوە') ? -1 : 1;
+    filtIqd += sign * toIqd(item.amount, item.currency, item.rate);
+    filtUsd += sign * toUsd(item.amount, item.currency, item.rate);
+  });
+  const stmtGrid = document.getElementById('customerStatementGrid');
+  if (stmtGrid) {
+    stmtGrid.innerHTML = `
+      <div class="mini-stat"><small>کەس / گەڕان</small><strong>${search || 'هەموو پەڕە'}</strong></div>
+      <div class="mini-stat"><small>ژمارەی دەرکەوتوو</small><strong>${filtered.length} مامەڵە</strong></div>
+      <div class="mini-stat"><small>کۆی گشتی (دینار)</small><strong>${formatNum(filtIqd)} د.ع</strong></div>
+      <div class="mini-stat"><small>کۆی گشتی (دۆلار)</small><strong>$${formatNum(filtUsd)}</strong></div>
+    `;
+  }
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:22px; color:var(--text-muted);">هیچ مامەڵەیەک نەدۆزرایەوە</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((item, idx) => {
+    const iqdVal = toIqd(item.amount, item.currency, item.rate);
+    const usdVal = toUsd(item.amount, item.currency, item.rate);
+    const badgeClass = item.type.includes('ئەو') ? 'badge-success' : item.type.includes('ئێمە') ? 'badge-danger' : 'badge-info';
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${item.person}</strong></td>
+        <td><span class="badge ${badgeClass}">${item.type}</span></td>
+        <td><strong>${formatMoney(item.amount, item.currency)}</strong></td>
+        <td>${formatNum(item.rate)}</td>
+        <td>${formatNum(iqdVal)} د.ع</td>
+        <td>$${formatNum(usdVal)}</td>
+        <td>${item.date}</td>
+        <td>${item.note || '—'}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-gold btn-sm" onclick="openReceiptModal('${item.id}')">وەسڵ</button>
+          <button class="btn btn-outline btn-sm" onclick="editDebtEntry('${item.id}')">دەستکاری</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteDebtEntry('${item.id}')">سڕینەوە</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function exportDebtsCSV() {
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+  const rows = [['ناو', 'جۆر', 'دراو', 'بڕ', 'نرخی ١٠٠$', 'هاوتای دینار', 'هاوتای دۆلار', 'بەروار', 'تێبینی']];
+  sheet.entries.forEach(item => {
+    rows.push([
+      item.person,
+      item.type,
+      item.currency,
+      item.amount,
+      item.rate,
+      toIqd(item.amount, item.currency, item.rate).toFixed(0),
+      toUsd(item.amount, item.currency, item.rate).toFixed(2),
+      item.date,
+      item.note || ''
+    ]);
+  });
+  downloadCSV(rows, `${sheet.name}-debts.csv`);
+}
+
+/* ---------- BAROO SECTION ---------- */
+function saveBarooInvoice(e) {
+  e.preventDefault();
+  const type = document.getElementById('barooTxType').value;
+  const item = document.getElementById('barooItemName').value.trim();
+  const unit = document.getElementById('barooUnit').value;
+  const qty = Number(document.getElementById('barooQty').value);
+  const unitPrice = Number(document.getElementById('barooUnitPrice').value);
+  const currency = document.getElementById('barooCurrency').value;
+  const party = document.getElementById('barooParty').value.trim() || '—';
+  const date = document.getElementById('barooDate').value;
+  const note = document.getElementById('barooNote').value.trim();
+
+  if (!item || qty <= 0) return;
+
+  let invItem = appState.baroo.inventory.find(x => x.name === item && x.unit === unit && x.currency === currency);
+  if (type === 'کڕین') {
+    if (!invItem) {
+      invItem = { name: item, unit, qty: 0, avgCost: unitPrice, currency };
+      appState.baroo.inventory.push(invItem);
+    }
+    const prevVal = invItem.qty * invItem.avgCost;
+    const newVal = qty * unitPrice;
+    invItem.qty = Number(invItem.qty) + qty;
+    invItem.avgCost = invItem.qty > 0 ? (prevVal + newVal) / invItem.qty : unitPrice;
+  } else {
+    if (!invItem || invItem.qty < qty) {
+      showToast('بڕی پێویست لە کۆگا نییە بۆ ئەم فرۆشتنە!');
+      return;
+    }
+    invItem.qty = Number(invItem.qty) - qty;
+  }
+
+  appState.baroo.invoices.unshift({
+    id: 'b-' + Date.now(),
+    type,
+    item,
+    unit,
+    qty,
+    unitPrice,
+    currency,
+    party,
+    date,
+    note
+  });
+
+  document.getElementById('barooInvoiceForm').reset();
+  document.getElementById('barooDate').value = new Date().toISOString().slice(0, 10);
+  saveState();
+  renderAll();
+  showToast(`پسوولەی ${type} تۆمارکرا و کۆگا نوێکرایەوە`);
+}
+
+function deleteBarooInvoice(id) {
+  if (!confirm('ئەم پسوولەیە بسڕدرێتەوە؟')) return;
+  appState.baroo.invoices = appState.baroo.invoices.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+  showToast('پسوولە سڕدرایەوە');
+}
+
+function renderBarooSection() {
+  document.getElementById('barooItemsDatalist').innerHTML = appState.baroo.inventory
+    .map(i => `<option value="${i.name}"></option>`).join('');
+
+  let salesIqd = 0, buyIqd = 0, stockValueIqd = 0;
+  appState.baroo.invoices.forEach(inv => {
+    const total = toIqd(inv.qty * inv.unitPrice, inv.currency, appState.settings.usdRate);
+    if (inv.type === 'فرۆشتن') salesIqd += total;
+    else buyIqd += total;
+  });
+
+  appState.baroo.inventory.forEach(it => {
+    stockValueIqd += toIqd(it.qty * it.avgCost, it.currency, appState.settings.usdRate);
+  });
+
+  document.getElementById('barooKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی فرۆشتنی باروو (بە دینار)</div>
+      <div class="kpi-value">${formatNum(salesIqd)} د.ع</div>
+      <div class="kpi-sub">${appState.baroo.invoices.filter(x => x.type === 'فرۆشتن').length} پسوولەی فرۆشتن</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی کڕینی باروو (بە دینار)</div>
+      <div class="kpi-value">${formatNum(buyIqd)} د.ع</div>
+      <div class="kpi-sub">${appState.baroo.invoices.filter(x => x.type === 'کڕین').length} پسوولەی کڕین</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">بەهای کۆگای بەردەوام</div>
+      <div class="kpi-value">${formatNum(stockValueIqd)} د.ع</div>
+      <div class="kpi-sub">${appState.baroo.inventory.length} جۆر کاڵا لە کۆگا</div>
+    </div>
+  `;
+
+  document.getElementById('barooInventoryBody').innerHTML = appState.baroo.inventory.map(it => `
+    <tr>
+      <td><strong>${it.name}</strong></td>
+      <td>${it.unit}</td>
+      <td><span class="badge ${it.qty <= 5 ? 'badge-danger' : 'badge-success'}">${formatNum(it.qty)}</span></td>
+      <td>${formatMoney(it.avgCost, it.currency)}</td>
+      <td><strong>${formatMoney(it.qty * it.avgCost, it.currency)}</strong></td>
+    </tr>
+  `).join('') || `<tr><td colspan="5" style="text-align:center; padding:18px;">کۆگا بەتاڵە</td></tr>`;
+
+  document.getElementById('barooInvoicesBody').innerHTML = appState.baroo.invoices.map(inv => `
+    <tr>
+      <td><span class="badge ${inv.type === 'فرۆشتن' ? 'badge-success' : 'badge-warning'}">${inv.type}</span></td>
+      <td><strong>${inv.item}</strong></td>
+      <td>${formatNum(inv.qty)} ${inv.unit}</td>
+      <td><strong>${formatMoney(inv.qty * inv.unitPrice, inv.currency)}</strong></td>
+      <td>${inv.party}</td>
+      <td>${inv.date}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteBarooInvoice('${inv.id}')">سڕینەوە</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="7" style="text-align:center; padding:18px;">هیچ پسوولەیەک نییە</td></tr>`;
+}
+
+function exportBarooCSV() {
+  const rows = [['جۆر', 'کاڵا', 'یەکە', 'بڕ', 'نرخی یەکە', 'کۆی نرخ', 'دراو', 'کەس', 'بەروار', 'تێبینی']];
+  appState.baroo.invoices.forEach(inv => {
+    rows.push([inv.type, inv.item, inv.unit, inv.qty, inv.unitPrice, inv.qty * inv.unitPrice, inv.currency, inv.party, inv.date, inv.note || '']);
+  });
+  downloadCSV(rows, 'baroo-invoices.csv');
+}
+
+/* ---------- PHARMACY & COCA BRANCHES ---------- */
+function saveBranchItem(e, branch) {
+  e.preventDefault();
+  if (branch === 'pharmacy') {
+    const name = document.getElementById('pharmName').value.trim();
+    const qty = Number(document.getElementById('pharmQty').value);
+    const price = Number(document.getElementById('pharmPrice').value);
+    const note = document.getElementById('pharmExpiry').value.trim();
+    appState.pharmacy.unshift({ id: 'p-' + Date.now(), name, qty, price, note });
+    e.target.reset();
+    showToast('زیادکرا بۆ بەشی دەرمانخانە');
+  } else {
+    const name = document.getElementById('cocaName').value.trim();
+    const qty = Number(document.getElementById('cocaQty').value);
+    const price = Number(document.getElementById('cocaPrice').value);
+    const note = document.getElementById('cocaNote').value.trim();
+    appState.coca.unshift({ id: 'c-' + Date.now(), name, qty, price, note });
+    e.target.reset();
+    showToast('زیادکرا بۆ بەشی کۆکا');
+  }
+  saveState();
+  renderAll();
+}
+
+function deleteBranchItem(branch, id) {
+  if (!confirm('ئەم بڕگەیە بسڕدرێتەوە؟')) return;
+  if (branch === 'pharmacy') {
+    appState.pharmacy = appState.pharmacy.filter(x => x.id !== id);
+  } else {
+    appState.coca = appState.coca.filter(x => x.id !== id);
+  }
+  saveState();
+  renderAll();
+}
+
+function renderBranchesSection() {
+  let pharmTotal = 0;
+  document.getElementById('pharmacyTableBody').innerHTML = appState.pharmacy.map(item => {
+    const lineTotal = item.qty * item.price;
+    pharmTotal += lineTotal;
+    return `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td>${formatNum(item.qty)}</td>
+        <td>${formatNum(item.price)} د.ع</td>
+        <td><strong>${formatNum(lineTotal)} د.ع</strong></td>
+        <td>${item.note || '—'}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteBranchItem('pharmacy', '${item.id}')">✕</button></td>
+      </tr>
+    `;
+  }).join('') || `<tr><td colspan="6" style="text-align:center; padding:16px;">هیچ دەرمانێک تۆمار نەکراوە</td></tr>`;
+  document.getElementById('pharmacyTotalBadge').textContent = `${formatNum(pharmTotal)} د.ع`;
+
+  let cocaTotal = 0;
+  document.getElementById('cocaTableBody').innerHTML = appState.coca.map(item => {
+    const lineTotal = item.qty * item.price;
+    cocaTotal += lineTotal;
+    return `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td>${formatNum(item.qty)}</td>
+        <td>${formatNum(item.price)} د.ع</td>
+        <td><strong>${formatNum(lineTotal)} د.ع</strong></td>
+        <td>${item.note || '—'}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteBranchItem('coca', '${item.id}')">✕</button></td>
+      </tr>
+    `;
+  }).join('') || `<tr><td colspan="6" style="text-align:center; padding:16px;">هیچ بڕە کۆکایەک تۆمار نەکراوە</td></tr>`;
+  document.getElementById('cocaTotalBadge').textContent = `${formatNum(cocaTotal)} د.ع`;
+}
+
+/* ---------- PERSONAL WALLET SECTION ---------- */
+function toggleWalletCategoryOptions() {
+  const sel = document.getElementById('walletCategory');
+  sel.innerHTML = appState.wallet.categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+}
+
+function addWalletCategory() {
+  const input = document.getElementById('newWalletCatInput');
+  const cat = input.value.trim();
+  if (!cat) return;
+  if (!appState.wallet.categories.includes(cat)) {
+    appState.wallet.categories.push(cat);
+    saveState();
+    toggleWalletCategoryOptions();
+    renderWalletSection();
+    showToast(`پۆلێنی "${cat}" زیادکرا`);
+  }
+  input.value = '';
+}
+
+function saveWalletTx(e) {
+  e.preventDefault();
+  const type = document.getElementById('walletType').value;
+  const category = document.getElementById('walletCategory').value;
+  const amount = Number(document.getElementById('walletAmount').value);
+  const date = document.getElementById('walletDate').value;
+  const note = document.getElementById('walletNote').value.trim();
+  if (amount <= 0) return;
+
+  appState.wallet.transactions.unshift({
+    id: 'w-' + Date.now(),
+    type,
+    category,
+    amount,
+    date,
+    note
+  });
+  document.getElementById('walletForm').reset();
+  document.getElementById('walletDate').value = new Date().toISOString().slice(0, 10);
+  toggleWalletCategoryOptions();
+  saveState();
+  renderAll();
+  showToast('تۆمارەکە زیادکرا');
+}
+
+function deleteWalletTx(id) {
+  appState.wallet.transactions = appState.wallet.transactions.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+function renderWalletSection() {
+  toggleWalletCategoryOptions();
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  let totalIncome = 0, totalExpense = 0, monthExpense = 0;
+  const catSums = {};
+  appState.wallet.categories.forEach(c => catSums[c] = 0);
+
+  appState.wallet.transactions.forEach(tx => {
+    if (tx.type === 'داهات') {
+      totalIncome += Number(tx.amount);
+    } else {
+      totalExpense += Number(tx.amount);
+      if ((tx.date || '').startsWith(currentMonth)) {
+        monthExpense += Number(tx.amount);
+      }
+      catSums[tx.category] = (catSums[tx.category] || 0) + Number(tx.amount);
+    }
+  });
+
+  const balance = totalIncome - totalExpense;
+  document.getElementById('walletKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی داهات</div>
+      <div class="kpi-value" style="color:var(--success);">${formatNum(totalIncome)} د.ع</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی خەرجی گشتی</div>
+      <div class="kpi-value" style="color:var(--danger);">${formatNum(totalExpense)} د.ع</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">خەرجی ئەم مانگە (${currentMonth})</div>
+      <div class="kpi-value">${formatNum(monthExpense)} د.ع</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">باڵانسی ماوە</div>
+      <div class="kpi-value">${formatNum(balance)} د.ع</div>
+    </div>
+  `;
+
+  document.getElementById('walletCategoriesList').innerHTML = appState.wallet.categories
+    .map(c => `<span class="chip">${c}</span>`).join('');
+
+  document.getElementById('walletCategoryTotalsBody').innerHTML = Object.entries(catSums)
+    .map(([cat, sum]) => `<tr><td><strong>${cat}</strong></td><td>${formatNum(sum)} د.ع</td></tr>`).join('');
+
+  document.getElementById('walletTableBody').innerHTML = appState.wallet.transactions.map(tx => `
+    <tr>
+      <td>${tx.date}</td>
+      <td><span class="badge ${tx.type === 'داهات' ? 'badge-success' : 'badge-danger'}">${tx.type}</span></td>
+      <td>${tx.category}</td>
+      <td><strong>${formatNum(tx.amount)} د.ع</strong></td>
+      <td>${tx.note || '—'}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteWalletTx('${tx.id}')">✕</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="6" style="text-align:center; padding:16px;">هیچ تۆمارێک نییە</td></tr>`;
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard() {
+  let allDebtsIqd = 0, allDebtsUsd = 0, debtCount = 0;
+  const sheetRows = appState.debtSheets.map(sheet => {
+    let sIqd = 0, sUsd = 0;
+    sheet.entries.forEach(item => {
+      const sign = item.type.includes('پێدانەوە') ? -1 : 1;
+      sIqd += sign * toIqd(item.amount, item.currency, item.rate);
+      sUsd += sign * toUsd(item.amount, item.currency, item.rate);
+    });
+    allDebtsIqd += sIqd;
+    allDebtsUsd += sUsd;
+    debtCount += sheet.entries.length;
+    return `<tr>
+      <td><strong>${sheet.name}</strong></td>
+      <td>${sheet.entries.length}</td>
+      <td>${formatNum(sIqd)} د.ع</td>
+      <td>$${formatNum(sUsd)}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('dashDebtsSummaryBody').innerHTML = sheetRows;
+
+  let barooVal = 0;
+  appState.baroo.inventory.forEach(it => barooVal += toIqd(it.qty * it.avgCost, it.currency, appState.settings.usdRate));
+
+  let pharmVal = 0;
+  appState.pharmacy.forEach(it => pharmVal += it.qty * it.price);
+
+  let cocaVal = 0;
+  appState.coca.forEach(it => cocaVal += it.qty * it.price);
+
+  let walletBalance = 0;
+  appState.wallet.transactions.forEach(tx => {
+    walletBalance += tx.type === 'داهات' ? Number(tx.amount) : -Number(tx.amount);
+  });
+
+  document.getElementById('dashboardKpis').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی قەرزەکان (دینار)</div>
+      <div class="kpi-value">${formatNum(allDebtsIqd)} د.ع</div>
+      <div class="kpi-sub">${debtCount} مامەڵە لە ${appState.debtSheets.length} پەڕە</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">کۆی قەرزەکان (دۆلار)</div>
+      <div class="kpi-value">$${formatNum(allDebtsUsd)}</div>
+      <div class="kpi-sub">نرخی ١٠٠$ = ${formatNum(appState.settings.usdRate)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">بەهای کۆگا و لقەکان</div>
+      <div class="kpi-value">${formatNum(barooVal + pharmVal + cocaVal)} د.ع</div>
+      <div class="kpi-sub">باروو + دەرمانخانە + کۆکا</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">باڵانسی داهات و خەرجی کەسی</div>
+      <div class="kpi-value">${formatNum(walletBalance)} د.ع</div>
+      <div class="kpi-sub">${appState.wallet.transactions.length} تۆمار</div>
+    </div>
+  `;
+
+  document.getElementById('dashStockSummaryBody').innerHTML = `
+    <tr>
+      <td><strong>کۆگای باروو</strong></td>
+      <td>${appState.baroo.inventory.length} کاڵا</td>
+      <td>${formatNum(barooVal)} د.ع</td>
+      <td><span class="badge badge-success">چالاک</span></td>
+    </tr>
+    <tr>
+      <td><strong>دەرمانخانە</strong></td>
+      <td>${appState.pharmacy.length} بڕگە</td>
+      <td>${formatNum(pharmVal)} د.ع</td>
+      <td><span class="badge badge-info">چالاک</span></td>
+    </tr>
+    <tr>
+      <td><strong>دابەشکردنی کۆکا</strong></td>
+      <td>${appState.coca.length} بڕگە</td>
+      <td>${formatNum(cocaVal)} د.ع</td>
+      <td><span class="badge badge-warning">چالاک</span></td>
+    </tr>
+  `;
+
+  const recent = [];
+  appState.debtSheets.forEach(s => s.entries.forEach(e => recent.push({
+    date: e.date, section: 'قەرز (' + s.name + ')', detail: `${e.person} — ${e.note || e.type}`, amount: formatMoney(e.amount, e.currency), type: e.type
+  })));
+  appState.baroo.invoices.forEach(b => recent.push({
+    date: b.date, section: 'باروو', detail: `${b.item} (${b.party})`, amount: formatMoney(b.qty * b.unitPrice, b.currency), type: b.type
+  }));
+  appState.wallet.transactions.forEach(w => recent.push({
+    date: w.date, section: 'خەرجی و داهات', detail: `${w.category} — ${w.note || ''}`, amount: formatNum(w.amount) + ' د.ع', type: w.type
+  }));
+
+  recent.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  document.getElementById('dashRecentActivityBody').innerHTML = recent.slice(0, 8).map(r => `
+    <tr>
+      <td>${r.date}</td>
+      <td><strong>${r.section}</strong></td>
+      <td>${r.detail}</td>
+      <td><strong>${r.amount}</strong></td>
+      <td><span class="badge badge-info">${r.type}</span></td>
+    </tr>
+  `).join('') || `<tr><td colspan="5" style="text-align:center; padding:16px;">هیچ جموجۆڵێک نییە</td></tr>`;
+}
+
+/* ---------- EXPORT / IMPORT / RESET ---------- */
+function downloadCSV(rows, filename) {
+  const csvContent = '﻿' + rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('
+');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('فایلی CSV داگیرا');
+}
+
+function exportAllDataJSON() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `avraz-royal-baroo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('فایلی پاشەکەوتی JSON داگیرا');
+}
+
+function importAllDataJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      appState = { ...structuredClone(DEFAULT_DATA), ...imported };
+      saveState();
+      initFormDefaults();
+      renderAll();
+      showToast('داتاکان بە سەرکەوتوویی هێنرانەوە');
+    } catch (err) {
+      showToast('فایلەکە دروست نییە');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDemoData() {
+  if (!confirm('دڵنیایت لە گەڕانەوە بۆ داتای نموونەیی؟')) return;
+  appState = structuredClone(DEFAULT_DATA);
+  saveState();
+  initFormDefaults();
+  renderAll();
+  showToast('داتای نموونەیی دانرایەوە');
+}
+
+function initFormDefaults() {
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('globalUsdRate').value = appState.settings.usdRate;
+  document.getElementById('debtRate').value = appState.settings.usdRate;
+  document.getElementById('debtDate').value = today;
+  document.getElementById('barooDate').value = today;
+  document.getElementById('walletDate').value = today;
+  document.getElementById('settingBrandName').value = appState.settings.brandName;
+  document.getElementById('settingBrandSubtitle').value = appState.settings.brandSubtitle;
+  document.getElementById('displayBrandName').textContent = appState.settings.brandName;
+  document.getElementById('displayBrandSubtitle').textContent = appState.settings.brandSubtitle;
+  applyTheme(appState.settings.theme);
+  renderLogoBox();
+}
+
+function renderAll() {
+  renderDashboard();
+  renderDebtsSection();
+  renderBarooSection();
+  renderBranchesSection();
+  renderWalletSection();
+}
+
+initFormDefaults();
+renderAll();
+
+let currentReceiptPhone = '';
+
+function normalizeIraqPhone(raw) {
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.startsWith('0')) digits = '964' + digits.slice(1);
+  else if (!digits.startsWith('964') && digits.length <= 10) digits = '964' + digits;
+  return digits;
+}
+
+function sendReceiptDirectWhatsApp() {
+  if (!currentReceiptText) return;
+  const phone = normalizeIraqPhone(currentReceiptPhone);
+  const encoded = encodeURIComponent(currentReceiptText);
+  const url = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+function shareFilteredStatementWhatsApp() {
+  const sheet = getActiveDebtSheet();
+  if (!sheet) return;
+  const search = (document.getElementById('debtSearchInput').value || '').trim();
+  const entries = sheet.entries.filter(item =>
+    !search ||
+    item.person.toLowerCase().includes(search.toLowerCase()) ||
+    (item.note || '').toLowerCase().includes(search.toLowerCase())
+  );
+  let iqdSum = 0, usdSum = 0;
+  entries.forEach(item => {
+    const sign = item.type.includes('پێدانەوە') ? -1 : 1;
+    iqdSum += sign * toIqd(item.amount, item.currency, item.rate);
+    usdSum += sign * toUsd(item.amount, item.currency, item.rate);
+  });
+  const titleName = search || 'هەموو مامەڵەکانی پەڕە';
+  const msg =
+`👑 *${appState.settings.brandName}*
+📄 پەڕە: ${sheet.name}
+👤 کەشف حیسابی: ${titleName}
+📊 ژمارەی مامەڵە: ${entries.length}
+🇮🇶 کۆی گشتی (دینار): ${formatNum(iqdSum)} د.ع
+🇺🇸 کۆی گشتی (دۆلار): $${formatNum(usdSum)}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+
+</script>
+</body>
+</html>
